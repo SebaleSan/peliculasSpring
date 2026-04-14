@@ -20,10 +20,7 @@ public class PeliculaService {
 		this.peliculaRepository = usuarioRepository;
 	}
 
-	// public List<PeliculaResponseDTO> obtenerTodas() {
 
-	// 	return peliculaRepository.findAll().stream().map(this::toDTO).toList();
-	// }
 
 
 	public List<PeliculaResponseDTO> obtenerTodas() {
@@ -38,10 +35,59 @@ public class PeliculaService {
 		return usuario.map(this::toDTO).orElse(null);
 	}
 
+	
+
+
+	 public List<PeliculaResponseDTO> buscarPorTitulo(String titulo) {
+	 	return peliculaRepository.findByTitulo(titulo).stream().map(this::toDTO).toList();
+	 }
+	
+
+
+	public PeliculaResponseDTO crearPelicula(PeliculaResponseDTO peliculaRequestDTO) {
+		PeliculaEntity peliculaEntity = new PeliculaEntity();
+		peliculaEntity.setTitulo(peliculaRequestDTO.getTitulo());
+		peliculaEntity.setYear(peliculaRequestDTO.getYear());
+		peliculaEntity.setDirector(peliculaRequestDTO.getDirector());
+		peliculaEntity.setGenero(peliculaRequestDTO.getGenero());
+		peliculaEntity.setSinopsis(peliculaRequestDTO.getSinopsis());
+
+		PeliculaEntity peliculaGuardada = peliculaRepository.save(peliculaEntity);
+		return toDTO(peliculaGuardada);
+	}
+
+	public boolean eliminarPelicula(Long id) {
+		if (peliculaRepository.existsById(id)) {
+			peliculaRepository.deleteById(id);
+			return true;
+		}
+		return false;
+	}
+
+
 	private PeliculaResponseDTO toDTO(PeliculaEntity pelicula) {
 
 		return new PeliculaResponseDTO(pelicula.getId(),pelicula.getTitulo(), pelicula.getYear(), pelicula.getDirector(), pelicula.getGenero(), pelicula.getSinopsis());
 	}
+
+	public PeliculaResponseDTO actualizarPelicula(Long id, PeliculaResponseDTO peliculaRequestDTO) {
+		Optional<PeliculaEntity> peliculaExistente = peliculaRepository.findById(id);
+		if (peliculaExistente.isPresent()) {
+			PeliculaEntity peliculaEntity = peliculaExistente.get();
+			peliculaEntity.setTitulo(peliculaRequestDTO.getTitulo());
+			peliculaEntity.setYear(peliculaRequestDTO.getYear());
+			peliculaEntity.setDirector(peliculaRequestDTO.getDirector());
+			peliculaEntity.setGenero(peliculaRequestDTO.getGenero());
+			peliculaEntity.setSinopsis(peliculaRequestDTO.getSinopsis());
+
+			PeliculaEntity peliculaActualizada = peliculaRepository.save(peliculaEntity);
+			return toDTO(peliculaActualizada);
+		}
+		return null;
+	}
+
+
+	
 
   
 
