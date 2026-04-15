@@ -73,6 +73,13 @@ public class PeliculaController {
         
     }
 
+    @PostMapping("/peliculas")
+    public ResponseEntity<List<PeliculaResponseDTO>> crearPeliculas(@RequestBody List<PeliculaResponseDTO> peliculasRequestDTO) {
+    List<PeliculaResponseDTO> nuevasPeliculas = peliculaService.crearPeliculas(peliculasRequestDTO);
+    return ResponseEntity.status(HttpStatus.CREATED).body(nuevasPeliculas);
+    }
+
+
     @PutMapping("/{id}")
     public ResponseEntity<?> actualizarPelicula(@PathVariable Long id, @Valid @RequestBody PeliculaResponseDTO peliculaRequestDTO){
 

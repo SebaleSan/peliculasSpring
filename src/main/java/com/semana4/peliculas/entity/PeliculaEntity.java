@@ -27,7 +27,7 @@ public class PeliculaEntity {
     private String titulo;
 
     @Column(name = "year_peli")
-    private String year;
+    private Long year;
 
     @Column(name = "director_peli")
     private String director;

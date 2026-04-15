@@ -17,7 +17,7 @@ public class PeliculaRequestDTO {
 
     @NotBlank(message = "El año es obligatorio")
     @Size(min = 4, max = 4, message = "El año debe tener exactamente 4 caracteres")
-    private String year;
+    private Long year;
 
     @NotBlank(message = "El director es obligatorio")
     @Size(min = 1, max = 100, message = "Debe ingresar un nombre de director")
