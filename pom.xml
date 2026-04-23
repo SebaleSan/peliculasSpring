@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.0.5</version>
+		<version>4.0.6</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.semana4</groupId>
@@ -113,16 +113,9 @@
 							<artifactId>lombok</artifactId>
 						</exclude>
 					</excludes>
+					<jvmArguments>-Doracle.net.tns_admin=C:/oracle/wallet</jvmArguments>
 				</configuration>
 			</plugin>
-
-			<plugin>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-maven-plugin</artifactId>
-    <configuration>
-        <jvmArguments>-Doracle.net.tns_admin=C:/oracle/wallet</jvmArguments>
-    </configuration>
-</plugin>
 
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>

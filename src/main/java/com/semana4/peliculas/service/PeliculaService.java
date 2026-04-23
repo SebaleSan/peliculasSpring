@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.semana4.peliculas.dto.PeliculaRequestDTO;
 import com.semana4.peliculas.dto.PeliculaResponseDTO;
 import com.semana4.peliculas.entity.PeliculaEntity;
 import com.semana4.peliculas.repository.PeliculaRepository;
@@ -15,15 +16,11 @@ public class PeliculaService {
 
     private final PeliculaRepository peliculaRepository;
 
-	public PeliculaService(PeliculaRepository usuarioRepository) {
+	public PeliculaService(PeliculaRepository peliculaRepository) {
 
-		this.peliculaRepository = usuarioRepository;
+		this.peliculaRepository = peliculaRepository;
 	}
 
-	// public List<PeliculaResponseDTO> obtenerTodas() {
-
-	// 	return peliculaRepository.findAll().stream().map(this::toDTO).toList();
-	// }
 
 
 	public List<PeliculaResponseDTO> obtenerTodas() {
@@ -34,14 +31,32 @@ public class PeliculaService {
 
 	public PeliculaResponseDTO obtenerPorId(Long id) {
 
-		Optional<PeliculaEntity> usuario = peliculaRepository.findById(id);
-		return usuario.map(this::toDTO).orElse(null);
+		Optional<PeliculaEntity> pelicula = peliculaRepository.findById(id);
+		return pelicula.map(this::toDTO).orElse(null);
 	}
+
+	public PeliculaResponseDTO crearPelicula(PeliculaRequestDTO peliculaRequest) {
+
+		PeliculaEntity peliculaEntity = new PeliculaEntity();
+		peliculaEntity.setTitulo(peliculaRequest.getTitulo());
+		peliculaEntity.setYear(peliculaRequest.getYear());
+		peliculaEntity.setDirector(peliculaRequest.getDirector());
+		peliculaEntity.setGenero(peliculaRequest.getGenero());
+		peliculaEntity.setSinopsis(peliculaRequest.getSinopsis());
+
+		PeliculaEntity peliculaGuardada = peliculaRepository.save(peliculaEntity);
+		return toDTO(peliculaGuardada);
+	}
+
+
+
 
 	private PeliculaResponseDTO toDTO(PeliculaEntity pelicula) {
 
 		return new PeliculaResponseDTO(pelicula.getId(),pelicula.getTitulo(), pelicula.getYear(), pelicula.getDirector(), pelicula.getGenero(), pelicula.getSinopsis());
 	}
+
+	
 
   
 
