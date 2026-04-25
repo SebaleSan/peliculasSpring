@@ -2,6 +2,9 @@ package com.semana4.peliculas.controller;
 
 import java.util.List;
 
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -36,23 +39,33 @@ public class PeliculaController {
 
     @GetMapping
     public ResponseEntity<List<PeliculaResponseDTO>> obtenerTodas() {
-
-        return ResponseEntity.ok(peliculaService.obtenerTodas());
+        List<PeliculaResponseDTO> peliculas = peliculaService.obtenerTodas();
+        peliculas.forEach(this::agregarLinks);
+        return ResponseEntity.ok(peliculas);
     }
 
     @GetMapping("/titulo")
     public ResponseEntity<List<PeliculaResponseDTO>> buscarPorTitulo(@RequestParam String titulo) {
-        return ResponseEntity.ok(peliculaService.buscarPorTitulo(titulo));
+        List<PeliculaResponseDTO> peliculas = peliculaService.buscarPorTitulo(titulo);
+        peliculas.forEach(this::agregarLinks);
+        return ResponseEntity.ok(peliculas);
     }
 
     @GetMapping("/titulo-parcial")
     public ResponseEntity<List<PeliculaResponseDTO>> buscarPorTituloParcial(@RequestParam String titulo) {
-        return ResponseEntity.ok(peliculaService.buscarPorTituloParcial(titulo));
+        List<PeliculaResponseDTO> peliculas = peliculaService.buscarPorTituloParcial(titulo);
+        peliculas.forEach(this::agregarLinks);
+        return ResponseEntity.ok(peliculas);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<PeliculaResponseDTO> obtenerId(@PathVariable Long id) {
-        return ResponseEntity.ok(peliculaService.obtenerPorId(id));
+        PeliculaResponseDTO pelicula = peliculaService.obtenerPorId(id);
+        if (pelicula == null) {
+            return ResponseEntity.notFound().build();
+        }
+        agregarLinks(pelicula);
+        return ResponseEntity.ok(pelicula);
     }
 
 
@@ -60,6 +73,7 @@ public class PeliculaController {
     public ResponseEntity<PeliculaResponseDTO> crearPelicula(@Valid @RequestBody PeliculaRequestDTO request) {
         
         PeliculaResponseDTO peliculaCreada = peliculaService.crearPelicula(request);
+        agregarLinks(peliculaCreada);
         return ResponseEntity.status(HttpStatus.CREATED).body(peliculaCreada);
     }
     
@@ -72,7 +86,9 @@ public class PeliculaController {
 
         PeliculaResponseDTO peliculaActualizada = peliculaService.actualizarPelicula(id, peliculaRequestDTO);
         if (peliculaActualizada != null) {
+            agregarLinks(peliculaActualizada);
             return ResponseEntity.ok(peliculaActualizada);
+        
         } else {
             return ResponseEntity.notFound().build();
         }
@@ -87,7 +103,17 @@ public class PeliculaController {
             return ResponseEntity.notFound().build();
         }
     }
-    
+
+
+    private void agregarLinks(PeliculaResponseDTO pelicula) {
+        pelicula.add(linkTo(methodOn(PeliculaController.class).obtenerTodas()).withRel("peliculas"));
+        pelicula.add(linkTo(methodOn(PeliculaController.class).obtenerId(pelicula.getId())).withSelfRel());
+        pelicula.add(linkTo(methodOn(PeliculaController.class).actualizarPelicula(pelicula.getId(), pelicula)).withRel("actualizar"));
+        pelicula.add(linkTo(methodOn(PeliculaController.class).eliminarPelicula(pelicula.getId())).withRel("eliminar"));
+        pelicula.add(linkTo(methodOn(PeliculaController.class).buscarPorTitulo(pelicula.getTitulo())).withRel("buscar-por-titulo"));
+        pelicula.add(linkTo(methodOn(PeliculaController.class).buscarPorTituloParcial(pelicula.getTitulo())).withRel("buscar-por-titulo-parcial")); 
+        
+    }
 
 
 
