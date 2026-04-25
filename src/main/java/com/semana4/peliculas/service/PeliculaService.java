@@ -30,8 +30,13 @@ public class PeliculaService {
 		return pelicula.map(this::toDTO).orElse(null);
 	}
 
+
 	public List<PeliculaResponseDTO> buscarPorTitulo(String titulo) {
 	 	return peliculaRepository.findByTitulo(titulo).stream().map(this::toDTO).toList();
+	}
+
+	public List<PeliculaResponseDTO> buscarPorTituloParcial(String titulo) {
+		return peliculaRepository.findByTituloContainingIgnoreCase(titulo).stream().map(this::toDTO).toList();
 	}
 
 	public PeliculaResponseDTO crearPelicula(PeliculaRequestDTO peliculaRequest) {

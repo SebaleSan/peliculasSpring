@@ -16,7 +16,7 @@ public interface PeliculaRepository extends JpaRepository<PeliculaEntity, Long> 
     List<PeliculaEntity> findByTitulo(String titulo);
 
     //Buscar por titulo parcial
-    PeliculaEntity findByTituloContaining(String titulo);
+    List<PeliculaEntity> findByTituloContainingIgnoreCase(String titulo);
 
     //Buscar por director
     PeliculaEntity findByDirector(String director);

@@ -40,25 +40,15 @@ public class PeliculaController {
         return ResponseEntity.ok(peliculaService.obtenerTodas());
     }
 
-    @GetMapping("/buscar-titulo")
+    @GetMapping("/titulo")
     public ResponseEntity<List<PeliculaResponseDTO>> buscarPorTitulo(@RequestParam String titulo) {
         return ResponseEntity.ok(peliculaService.buscarPorTitulo(titulo));
     }
 
-    // @GetMapping("/buscar-director")
-    // public ResponseEntity<List<PeliculaResponseDTO>> buscarPorDirector(@RequestParam String director) {
-    //     return ResponseEntity.ok(peliculaService.buscarPorDirector(director));
-    // }
-
-    // @GetMapping("/buscar-genero")
-    // public ResponseEntity<List<PeliculaResponseDTO>> buscarPorGenero(@RequestParam String genero) {
-    //     return ResponseEntity.ok(peliculaService.buscarPorGenero(genero));
-    // }
-
-    // @GetMapping("/buscar-anio-lanzamiento")
-    // public ResponseEntity<List<PeliculaResponseDTO>> buscarPorAnioLanzamiento(@RequestParam String anioLanzamiento) {
-    //     return ResponseEntity.ok(peliculaService.buscarPorAnioLanzamiento(anioLanzamiento));
-    // }
+    @GetMapping("/titulo-parcial")
+    public ResponseEntity<List<PeliculaResponseDTO>> buscarPorTituloParcial(@RequestParam String titulo) {
+        return ResponseEntity.ok(peliculaService.buscarPorTituloParcial(titulo));
+    }
 
     @GetMapping("/{id}")
     public ResponseEntity<PeliculaResponseDTO> obtenerId(@PathVariable Long id) {
