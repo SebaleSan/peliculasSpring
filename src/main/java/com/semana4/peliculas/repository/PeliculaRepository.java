@@ -3,10 +3,8 @@ import com.semana4.peliculas.entity.*;
 import com.semana4.peliculas.dto.*;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 
@@ -14,16 +12,22 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface PeliculaRepository extends JpaRepository<PeliculaEntity, Long> {
 
+    //Buscar por titulo
+    List<PeliculaEntity> findByTitulo(String titulo);
 
-    @Query("SELECT p FROM PeliculaEntity p")
-    List<PeliculaEntity> findAll();
+    //Buscar por titulo parcial
+    PeliculaEntity findByTituloContaining(String titulo);
 
-     @Query("SELECT p FROM PeliculaEntity p WHERE p.id = :id")
-    Optional<PeliculaEntity> findByIdPelicula(Long id);
+    //Buscar por director
+    PeliculaEntity findByDirector(String director);
 
-    
+    //Buscar por genero
+    PeliculaEntity findByGenero(String genero);
 
+    //Buscar por año de lanzamiento
+    PeliculaEntity findByYear(String year);
 
+    //Buscar por año de lanzamiento mayor a
+    PeliculaEntity findByYearGreaterThan(String year);
 }
-
 
