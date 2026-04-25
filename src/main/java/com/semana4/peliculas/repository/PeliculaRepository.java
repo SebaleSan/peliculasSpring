@@ -25,9 +25,9 @@ public interface PeliculaRepository extends JpaRepository<PeliculaEntity, Long> 
     PeliculaEntity findByGenero(String genero);
 
     //Buscar por año de lanzamiento
-    PeliculaEntity findByYear(String year);
+    PeliculaEntity findByYear(Integer year);
 
     //Buscar por año de lanzamiento mayor a
-    PeliculaEntity findByYearGreaterThan(String year);
+    PeliculaEntity findByYearGreaterThan(Integer year);
 }
 

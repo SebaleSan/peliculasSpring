@@ -11,7 +11,7 @@ public class PeliculaResponseDTO {
 
     private Long id;
     private String titulo;
-    private Long year;
+    private Integer year;
     private String director;
     private String genero;
     private String sinopsis;

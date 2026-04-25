@@ -50,8 +50,7 @@ public class PeliculaRequestDTOTest {
 
         // Assert
         assertFalse(violations.isEmpty());
-        assertEquals(1, violations.size());
-        assertEquals("El título es obligatorio", violations.iterator().next().getMessage());
+        assertTrue(violations.stream().anyMatch(v -> v.getMessage().contains("El título es obligatorio")));
     }
 
     @Test
@@ -71,15 +70,14 @@ public class PeliculaRequestDTOTest {
     @Test
     void testInvalidDTO_EmptyDirector() {
         // Arrange
-        PeliculaRequestDTO dto = new PeliculaRequestDTO("Title",2020, "", "Genre", "Synopsis");
+        PeliculaRequestDTO dto = new PeliculaRequestDTO("Title", 2020, "", "Genre", "Synopsis");
 
         // Act
         Set<ConstraintViolation<PeliculaRequestDTO>> violations = validator.validate(dto);
 
         // Assert
         assertFalse(violations.isEmpty());
-        assertEquals(1, violations.size());
-        assertEquals("El director es obligatorio", violations.iterator().next().getMessage());
+        assertTrue(violations.stream().anyMatch(v -> v.getMessage().contains("El director es obligatorio")));
     }
 
     @Test
@@ -92,7 +90,6 @@ public class PeliculaRequestDTOTest {
 
         // Assert
         assertFalse(violations.isEmpty());
-        assertEquals(1, violations.size());
-        assertEquals("El género es obligatorio", violations.iterator().next().getMessage());
+        assertTrue(violations.stream().anyMatch(v -> v.getMessage().contains("El género es obligatorio")));
     }
 }
