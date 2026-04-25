@@ -24,7 +24,6 @@ import com.semana4.peliculas.repository.PeliculaRepository;
 @ExtendWith(MockitoExtension.class)
 @DisplayName("Tests para PeliculaService")
 public class PeliculaServiceTest {
-
     @Mock
     private PeliculaRepository peliculaRepository;
 
